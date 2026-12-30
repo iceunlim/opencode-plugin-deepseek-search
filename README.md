@@ -1,6 +1,9 @@
 # opencode-plugin-deepseek-search
 
-OpenCode V2 本地/社区插件：把内置 `websearch` 工具路由到 DeepSeek 官方 Search API，并默认选择 `deepseek` 作为搜索提供方。只包含搜索能力，不包含额外的 Fetch 工具。
+OpenCode V2 社区插件：把内置 `websearch` 工具路由到 DeepSeek 官方 Search API，并默认选择 `deepseek` 作为搜索提供方。只包含搜索能力，不包含额外的 Fetch 工具。
+
+- npm：https://www.npmjs.com/package/opencode-plugin-deepseek-search
+- 源码：https://github.com/iceunlim/opencode-plugin-deepseek-search
 
 ## 功能
 
@@ -12,13 +15,15 @@ OpenCode V2 本地/社区插件：把内置 `websearch` 工具路由到 DeepSeek
 
 ## 安装
 
-### 从 npm 安装（发布后）
+### 从 npm 安装（推荐）
+
+前置条件：OpenCode V2（当前在 v2.7.0 验证）。
 
 ```sh
 opencode plugin add opencode-plugin-deepseek-search
 ```
 
-或在全局 `~/.config/opencode/opencode.json` 的 `plugins` 中加入包名：
+该命令会安装插件并把包名加入全局 `~/.config/opencode/opencode.json` 的 `plugins`。也可以手动加入：
 
 ```jsonc
 {
@@ -26,9 +31,24 @@ opencode plugin add opencode-plugin-deepseek-search
 }
 ```
 
+常用管理命令：
+
+```sh
+opencode plugin list
+opencode plugin check opencode-plugin-deepseek-search
+opencode plugin update opencode-plugin-deepseek-search
+opencode plugin remove opencode-plugin-deepseek-search
+```
+
 ### 本地开发
 
-OpenCode 会自动发现全局配置目录下的 `~/.config/opencode/plugins/deepseek-search/`（含 `index.ts`），无需在 `opencode.json` 中再次添加插件路径。**本地目录与 npm 包不要同时保留**，二选一即可，避免重复加载同一插件。
+```sh
+git clone https://github.com/iceunlim/opencode-plugin-deepseek-search.git
+cd opencode-plugin-deepseek-search
+bun test
+```
+
+需要让本机 OpenCode 直接加载源码时，把插件目录放到全局配置目录的 `~/.config/opencode/plugins/` 下，OpenCode 会自动发现其中的 `index.ts`，无需在 `opencode.json` 中再次添加路径。**本地目录与 npm 包不要同时启用**：如果 `opencode.json` 的 `plugins` 已包含 `opencode-plugin-deepseek-search`，就不要再保留本地插件目录，否则同一提供方会被加载两次。
 
 ## 配置搜索提供方
 
@@ -91,6 +111,15 @@ Key 解析顺序：
 - `deepseek.test.ts`：`bun test` 单元测试，使用假的 `fetch` 验证请求契约、重试、超时、取消和错误处理；不随 npm 包发布，保留在仓库中。
 
 ## 验证
+
+检查插件已被 OpenCode 识别：
+
+```sh
+opencode plugin list
+opencode plugin check opencode-plugin-deepseek-search
+```
+
+开发时运行单元测试：
 
 ```sh
 bun test
